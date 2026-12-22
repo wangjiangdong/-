@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>冬至安康</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500&display=swap">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    font-family: "Noto Serif SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", serif;
+  }
+
+  .scene {
+    position: relative;
+    width: 100%; height: 100vh;
+    background: linear-gradient(180deg,
+      #1b2a4a 0%, #2c3e63 38%, #4a4a6e 62%, #7a5a6e 82%, #b97a6a 100%);
+    overflow: hidden;
+  }
+
+  .glow {
+    position: absolute; left: 50%; bottom: 10%;
+    transform: translateX(-50%);
+    width: 130%; height: 55%;
+    background: radial-gradient(ellipse at center bottom, rgba(255,180,120,.32), transparent 65%);
+    pointer-events: none;
+  }
+
+  /* ===== 顶部冬至祝福 ===== */
+  .greet {
+    position: relative; z-index: 5;
+    text-align: center;
+    padding-top: 6vh;
+    color: #fff;
+  }
+  .greet .tag {
+    display: inline-block;
+    font-size: 13px; letter-spacing: 6px;
+    color: #ffd9a8; opacity: .9;
+    border: 1px solid rgba(255,217,168,.45);
+    border-radius: 20px;
+    padding: 5px 16px; margin-bottom: 14px;
+  }
+  .greet h1 {
+    font-size: clamp(34px, 10vw, 48px);
+    font-weight: 900;
+    letter-spacing: 10px;
+    text-shadow: 0 4px 18px rgba(0,0,0,.35);
+    animation: fadeDown 1.2s ease both;
+  }
+  .greet p.sub {
+    margin-top: 12px;
+    font-family: "Noto Sans SC", sans-serif;
+    font-size: clamp(13px, 3.6vw, 15px);
+    font-weight: 300; letter-spacing: 3px;
+    color: #ffe9d2; opacity: .92;
+    animation: fadeDown 1.2s .3s ease both;
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== 动态粒子爱心 ===== */
+  #heart {
+    position: absolute; inset: 0;
+    z-index: 3;
+    width: 100%; height: 100%;
+    display: block;
+  }
+  .txt {
+    position: absolute; left: 50%; top: 40%;
+    transform: translate(-50%, -50%);
+    z-index: 4;
+    text-align: center;
+    pointer-events: none;
+    user-select: none;
+  }
+  .txt .en {
+    font-family: "Noto Sans SC", sans-serif;
+    font-size: clamp(20px, 5.5vw, 30px);
+    font-weight: 500;
+    letter-spacing: 5px;
+    color: #ff9ec4;
+    text-shadow: 0 0 12px rgba(255,110,165,.9), 0 0 26px rgba(255,110,165,.5);
+  }
+  .txt .cn {
+    margin-top: 12px;
+    font-size: clamp(26px, 7.5vw, 38px);
+    font-weight: 900;
+    letter-spacing: 10px;
+    color: #ffe3ee;
+    text-shadow: 0 0 12px rgba(255,158,196,.9), 0 0 30px rgba(255,110,165,.55);
+  }
+
+  /* ===== 桌子 + 饺子 ===== */
+  .stage {
+    position: absolute; left: 0; right: 0; bottom: 10vh;
+    z-index: 3;
+  }
+  .stage svg { display: block; width: 100%; height: auto; }
+
+  /* ===== 热气 ===== */
+  .steam {
+    position: absolute;
+    width: 10px; height: 34px;
+    background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.75), rgba(255,255,255,0));
+    border-radius: 50%;
+    filter: blur(3px);
+    opacity: 0;
+    z-index: 4;
+    animation: rise 3s ease-in-out infinite;
+  }
+  @keyframes rise {
+    0%   { opacity: 0; transform: translateY(0) scaleX(1); }
+    25%  { opacity: .8; }
+    100% { opacity: 0; transform: translateY(-70px) scaleX(1.8) scaleY(1.3); }
+  }
+  .steam.m1 { left: 46%; bottom: 38%; animation-delay: 0s; }
+  .steam.m2 { left: 50%; bottom: 38%; animation-delay: 1s; height: 26px; }
+  .steam.m3 { left: 54%; bottom: 38%; animation-delay: 2s; }
+
+  /* ===== 雪花 ===== */
+  .snow-layer { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+  .flake {
+    position: absolute; top: -10px;
+    background: #fff;
+    border-radius: 50%;
+    opacity: .85;
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+  @keyframes fall {
+    0%   { transform: translate(0, -10px); }
+    100% { transform: translate(var(--drift, 30px), 105vh); }
+  }
+
+  /* ===== 底部祝福 ===== */
+  .footer {
+    position: absolute; left: 0; right: 0; bottom: 2.5vh; z-index: 5;
+    text-align: center;
+    color: #fff3e6;
+    font-family: "Noto Sans SC", sans-serif;
+    font-size: clamp(12px, 3.4vw, 15px);
+    letter-spacing: 2px;
+    padding: 0 24px;
+    line-height: 1.8;
+    animation: fadeUp 1.2s .6s ease both;
+  }
+  .footer .big {
+    display: block;
+    font-family: "Noto Serif SC", serif;
+    font-size: clamp(15px, 4.2vw, 18px);
+    font-weight: 700;
+    color: #ffd9a8;
+    margin-bottom: 4px;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="scene">
+  <div class="glow"></div>
+
+  <!-- 顶部冬至祝福 -->
+  <div class="greet">
+    <span class="tag">冬 至</span>
+    <h1>冬至安康</h1>
+    <p class="sub">天时人事日相催，冬至阳生春又来</p>
+  </div>
+
+  <!-- 动态粒子爱心 -->
+  <canvas id="heart"></canvas>
+  <div class="txt">
+    <div class="en">I LOVE YOU</div>
+    <div class="cn">张文利</div>
+  </div>
+
+  <!-- 桌子 + 一盘饺子 -->
+  <div class="stage">
+    <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+      <!-- 地面雪 -->
+      <ellipse cx="200" cy="288" rx="210" ry="18" fill="rgba(255,255,255,.18)"/>
+
+      <!-- 桌子 -->
+      <rect x="40" y="238" width="320" height="16" rx="6" fill="#8a5a3b"/>
+      <rect x="58" y="254" width="12" height="34" fill="#6f4529"/>
+      <rect x="330" y="254" width="12" height="34" fill="#6f4529"/>
+
+      <!-- 居中一盘饺子 -->
+      <g>
+        <ellipse cx="200" cy="232" rx="46" ry="12" fill="#f4f0ea" stroke="#d8cfc2" stroke-width="1.5"/>
+        <g transform="translate(183,224)">
+          <path d="M0 8 Q10 -6 22 8 Q11 13 0 8 Z" fill="#fbe6c8" stroke="#e8c99b" stroke-width="1"/>
+          <path d="M6 4 Q7 7 6 9 M12 3 Q13 7 12 10 M18 4 Q18 7 17 9" stroke="#e8c99b" stroke-width=".8" fill="none"/>
+        </g>
+        <g transform="translate(203,220)">
+          <path d="M0 8 Q10 -6 22 8 Q11 13 0 8 Z" fill="#fbe6c8" stroke="#e8c99b" stroke-width="1"/>
+          <path d="M6 4 Q7 7 6 9 M12 3 Q13 7 12 10 M18 4 Q18 7 17 9" stroke="#e8c99b" stroke-width=".8" fill="none"/>
+        </g>
+        <g transform="translate(193,228)">
+          <path d="M0 8 Q10 -6 22 8 Q11 13 0 8 Z" fill="#fbe6c8" stroke="#e8c99b" stroke-width="1"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <!-- 热气 -->
+  <div class="steam m1"></div>
+  <div class="steam m2"></div>
+  <div class="steam m3"></div>
+
+  <!-- 雪花层 -->
+  <div class="snow-layer" id="snow"></div>
+
+  <!-- 底部冬至祝福 -->
+  <div class="footer">
+    <span class="big">一碗热饺暖心田</span>
+    愿你三冬暖，愿你春不寒；冬至快乐，阖家团圆！
+  </div>
+</div>
+
+<script>
+  // ===== 粒子爱心 =====
+  (function () {
+    const canvas = document.getElementById('heart');
+    const ctx = canvas.getContext('2d');
+    let W, H, particles = [];
+
+    const COLORS = ['#ff7eb0', '#ffa6c9', '#ffc2d9', '#ff5e9c', '#ffffff'];
+
+    function heartPoint(t) {
+      const x = 16 * Math.pow(Math.sin(t), 3) / 17;
+      const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 17;
+      return { x, y };
+    }
+
+    function insideHeart(x, y) {
+      const a = x * x + y * y - 1;
+      return a * a * a - x * x * y * y * y < 0;
+    }
+
+    function initParticles() {
+      particles = [];
+      const outline = Math.floor(W < 500 ? 260 : 380);
+      const inner   = Math.floor(W < 500 ? 180 : 280);
+
+      for (let i = 0; i < outline; i++) {
+        const t = (i / outline) * Math.PI * 2;
+        const p = heartPoint(t);
+        particles.push({
+          bx: p.x, by: p.y,
+          size: 1.4 + Math.random() * 1.6,
+          color: COLORS[Math.floor(Math.random() * COLORS.length)],
+          phase: Math.random() * Math.PI * 2,
+          speed: 1 + Math.random() * 2,
+          outline: true
+        });
+      }
+
+      let guard = 0;
+      while (particles.length < outline + inner && guard < inner * 30) {
+        guard++;
+        const x = (Math.random() * 2 - 1) * 1.2;
+        const y = (Math.random() * 2 - 1) * 1.2;
+        if (insideHeart(x, y)) {
+          particles.push({
+            bx: x, by: y,
+            size: 0.8 + Math.random() * 1.2,
+            color: COLORS[Math.floor(Math.random() * 4)],
+            phase: Math.random() * Math.PI * 2,
+            speed: 1 + Math.random() * 2,
+            outline: false
+          });
+        }
+      }
+    }
+
+    function heartbeat(cycle) {
+      const p1 = Math.exp(-Math.pow((cycle - 0.15) * 12, 2));
+      const p2 = 0.6 * Math.exp(-Math.pow((cycle - 0.38) * 14, 2));
+      return (p1 + p2) * 0.09;
+    }
+
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+      initParticles();
+    }
+
+    const start = performance.now();
+    function draw(now) {
+      const time = (now - start) / 1000;
+      ctx.clearRect(0, 0, W, H);
+
+      const pulse = 1 + heartbeat((time % 1.4) / 1.4);
+      const cx = W / 2, cy = H * 0.40;
+      const base = Math.min(W, H) / 2.9;
+
+      for (const p of particles) {
+        const jx = (Math.random() - 0.5) * 2.4;
+        const jy = (Math.random() - 0.5) * 2.4;
+        const px = cx + p.bx * base * pulse + jx;
+        const py = cy + p.by * base * pulse + jy;
+        const tw = 0.55 + 0.45 * Math.sin(p.phase + time * p.speed);
+
+        ctx.globalAlpha = (p.outline ? 0.9 : 0.6) * tw;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(px, py, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    requestAnimationFrame(draw);
+  })();
+
+  // ===== 雪花 =====
+  (function () {
+    const layer = document.getElementById('snow');
+    const count = 55;
+    for (let i = 0; i < count; i++) {
+      const f = document.createElement('div');
+      f.className = 'flake';
+      const size = 3 + Math.random() * 6;
+      f.style.width = size + 'px';
+      f.style.height = size + 'px';
+      f.style.left = Math.random() * 100 + '%';
+      f.style.opacity = (0.4 + Math.random() * 0.55).toFixed(2);
+      const dur = 6 + Math.random() * 7;
+      f.style.animationDuration = dur + 's';
+      f.style.animationDelay = (-Math.random() * dur) + 's';
+      f.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px');
+      layer.appendChild(f);
+    }
+  })();
+</script>
+</body>
+</html>
