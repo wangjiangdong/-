@@ -172,7 +172,8 @@
     height: 52vh; z-index: 5;
     image-rendering: pixelated;
     image-rendering: crisp-edges;
-    filter: drop-shadow(2px 3px 2px rgba(0,0,0,.28));
+    mix-blend-mode: multiply;
+    filter: drop-shadow(2px 3px 2px rgba(0,0,0,.28)) brightness(1.08);
     animation: breathe 3s ease-in-out infinite;
   }
   @keyframes breathe {
@@ -186,9 +187,10 @@
     height: 30vh; z-index: 6;
     image-rendering: pixelated;
     image-rendering: crisp-edges;
+    mix-blend-mode: multiply;
     transform: translate(0, 0) rotate(-8deg);
     transition: transform .9s cubic-bezier(.34,1.56,.64,1);
-    filter: drop-shadow(2px 3px 2px rgba(0,0,0,.28));
+    filter: drop-shadow(2px 3px 2px rgba(0,0,0,.28)) brightness(1.08);
   }
   #view-b.extended .b-rose {
     transform: translate(48px, -16px) rotate(6deg);
@@ -316,7 +318,8 @@
     display: block;
     image-rendering: pixelated;
     image-rendering: crisp-edges;
-    filter: drop-shadow(2px 4px 3px rgba(0,0,0,.45)) sepia(.2) brightness(1.05);
+    mix-blend-mode: multiply;
+    filter: drop-shadow(2px 4px 3px rgba(0,0,0,.45)) sepia(.2) brightness(1.12);
   }
   #view-c .c-boy { height: 44vh; }
   #view-c .c-girl { height: 36vh; }
