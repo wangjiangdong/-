@@ -2,146 +2,667 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>告白动画</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>冬至安康</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500&display=swap">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{overflow:hidden}
-.page{
-  width:100vw;
-  height:100vh;
-  position:absolute;
-  display:none;
-}
-.page.active{display:block}
+  * { margin: 0; padding: 0; box-sizing: border-box; }
 
-/* 第二屏 草原献花 */
-#page2{
-  background-image: url("sunset_grass.jpg");
-  background-size:cover;
-  background-position:center;
-}
-.boy{
-  position:absolute;
-  left:8%;
-  bottom:15%;
-  width:140px;
-}
-.rose{
-  position:absolute;
-  left:16%;
-  bottom:22%;
-  width:100px;
-  opacity:0;
-  transform: scale(0.6);
-  transition: all 1.2s ease-out;
-}
-.rose.show{
-  opacity:1;
-  transform: scale(1);
-}
-.msg-text{
-  position:absolute;
-  left:50%;
-  bottom:30%;
-  transform:translateX(-50%);
-  font-size:32px;
-  color:#fff;
-  text-shadow: 0 0 8px #333;
-  opacity:0;
-  transition: opacity 2s ease;
-}
-.msg-text.show{opacity:1}
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    font-family: "Noto Serif SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", serif;
+  }
 
-/* 第三屏 木屋，木屋用CSS绘制 */
-#page3{
-  background-color:#222;
-  opacity:0;
-  transition:opacity 1.4s ease;
-}
-#page3.active{opacity:1}
-.house{
-  width:90vw;
-  height:85vh;
-  margin:7vh auto 0;
-  background:#8b5a2b;
-  border:12px solid #5c381e;
-  position:relative;
-  overflow:hidden;
-}
-.fire{
-  position:absolute;
-  left:50%;
-  bottom:10%;
-  transform:translateX(-50%);
-  width:70px;
-  height:90px;
-  background:linear-gradient(0deg,red,orange,#ffdd00);
-  border-radius:50% 50% 30% 30%;
-  animation: flicker 0.3s infinite alternate;
-}
-@keyframes flicker{
-  0%{transform:translateX(-50%) scale(1)}
-  100%{transform:translateX(-50%) scale(1.1)}
-}
-.couple{
-  position:absolute;
-  bottom:18%;
-  left:50%;
-  transform:translateX(-50%);
-  display:flex;
-  gap:30px;
-}
-.couple img{width:120px}
-.msg-end{
-  position:absolute;
-  left:50%;
-  top:12%;
-  transform:translateX(-50%);
-  font-size:34px;
-  color:#fff;
-  text-shadow:0 0 6px #000;
-  opacity:0;
-  transition:opacity 2s ease;
-}
-.msg-end.show{opacity:1}
+  .view { position: absolute; inset: 0; display: none; overflow: hidden; }
+  .view.active { display: block; }
+
+  /* ============ 通用按钮 ============ */
+  .btn {
+    font-family: "Noto Sans SC", sans-serif;
+    border: none; border-radius: 30px;
+    padding: 13px 26px; font-size: 16px; letter-spacing: 2px;
+    color: #fff; background: linear-gradient(135deg, #ff7eb0, #ff5e9c);
+    box-shadow: 0 6px 18px rgba(255,94,156,.4);
+    cursor: pointer; transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:active { transform: scale(.95); }
+  .btn.ghost {
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.5);
+    box-shadow: none;
+  }
+
+  /* ============================================================
+     VIEW A：选择页（冬夜 + 粒子爱心 + 桌子饺子 + 两个平行按钮）
+     ============================================================ */
+  #view-a {
+    background: linear-gradient(180deg,
+      #1b2a4a 0%, #2c3e63 38%, #4a4a6e 62%, #7a5a6e 82%, #b97a6a 100%);
+  }
+  #view-a .glow {
+    position: absolute; left: 50%; bottom: 10%;
+    transform: translateX(-50%);
+    width: 130%; height: 55%;
+    background: radial-gradient(ellipse at center bottom, rgba(255,180,120,.32), transparent 65%);
+    pointer-events: none;
+  }
+  .greet { position: relative; z-index: 5; text-align: center; padding-top: 5vh; color: #fff; }
+  .greet .tag {
+    display: inline-block; font-size: 13px; letter-spacing: 6px;
+    color: #ffd9a8; opacity: .9;
+    border: 1px solid rgba(255,217,168,.45); border-radius: 20px;
+    padding: 5px 16px; margin-bottom: 12px;
+  }
+  .greet h1 {
+    font-size: clamp(32px, 9vw, 44px); font-weight: 900; letter-spacing: 10px;
+    text-shadow: 0 4px 18px rgba(0,0,0,.35);
+  }
+  .greet p.sub {
+    margin-top: 10px; font-family: "Noto Sans SC", sans-serif;
+    font-size: clamp(12px, 3.4vw, 15px); font-weight: 300; letter-spacing: 3px;
+    color: #ffe9d2; opacity: .92;
+  }
+
+  #heart { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; display: block; }
+  .txt {
+    position: absolute; left: 50%; top: 38%;
+    transform: translate(-50%, -50%);
+    z-index: 4; text-align: center; pointer-events: none; user-select: none;
+  }
+  .txt .en {
+    font-family: "Noto Sans SC", sans-serif;
+    font-size: clamp(19px, 5.2vw, 28px); font-weight: 500; letter-spacing: 5px;
+    color: #ff9ec4; text-shadow: 0 0 12px rgba(255,110,165,.9), 0 0 26px rgba(255,110,165,.5);
+  }
+  .txt .cn {
+    margin-top: 10px; font-size: clamp(24px, 7vw, 34px); font-weight: 900; letter-spacing: 10px;
+    color: #ffe3ee; text-shadow: 0 0 12px rgba(255,158,196,.9), 0 0 30px rgba(255,110,165,.55);
+  }
+
+  .choices {
+    position: absolute; left: 0; right: 0; z-index: 5;
+    top: 57%;
+    display: flex; flex-direction: row;
+    justify-content: center; align-items: center; gap: 22px;
+  }
+
+  .stage { position: absolute; left: 0; right: 0; bottom: 10vh; z-index: 3; }
+  .stage svg { display: block; width: 100%; height: auto; }
+
+  .steam {
+    position: absolute; width: 10px; height: 34px;
+    background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.75), rgba(255,255,255,0));
+    border-radius: 50%; filter: blur(3px); opacity: 0; z-index: 4;
+    animation: rise 3s ease-in-out infinite;
+  }
+  @keyframes rise {
+    0% { opacity: 0; transform: translateY(0) scaleX(1); }
+    25% { opacity: .8; }
+    100% { opacity: 0; transform: translateY(-70px) scaleX(1.8) scaleY(1.3); }
+  }
+  .steam.m1 { left: 46%; bottom: 38%; animation-delay: 0s; }
+  .steam.m2 { left: 50%; bottom: 38%; animation-delay: 1s; height: 26px; }
+  .steam.m3 { left: 54%; bottom: 38%; animation-delay: 2s; }
+
+  .snow-layer { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+  .flake {
+    position: absolute; top: -10px; background: #fff; border-radius: 50%; opacity: .85;
+    animation-name: fall; animation-timing-function: linear; animation-iteration-count: infinite;
+  }
+  @keyframes fall {
+    0% { transform: translate(0, -10px); }
+    100% { transform: translate(var(--drift, 30px), 105vh); }
+  }
+
+  .footer {
+    position: absolute; left: 0; right: 0; bottom: 2.5vh; z-index: 5;
+    text-align: center; color: #fff3e6; font-family: "Noto Sans SC", sans-serif;
+    font-size: clamp(12px, 3.4vw, 15px); letter-spacing: 2px; padding: 0 24px; line-height: 1.8;
+  }
+  .footer .big {
+    display: block; font-family: "Noto Serif SC", serif;
+    font-size: clamp(15px, 4.2vw, 18px); font-weight: 700; color: #ffd9a8; margin-bottom: 4px;
+  }
+
+  /* ============================================================
+     VIEW B：日落草原 · 男生左下角献玫瑰
+     ============================================================ */
+  #view-b { background: #87ceeb; }
+  #view-b .meadow-bg {
+    position: absolute; inset: 0;
+    background: url('assets/meadow2.jpg') center/cover no-repeat;
+  }
+
+  /* 飘动的云 */
+  #view-b .cloud {
+    position: absolute;
+    background: rgba(255,255,255,.85);
+    border-radius: 50px;
+    filter: blur(1px);
+    animation: cloudMove linear infinite;
+  }
+  #view-b .cloud.c1 { width: 110px; height: 28px; top: 12%; left: -120px; animation-duration: 30s; }
+  #view-b .cloud.c2 { width: 70px; height: 20px; top: 22%; left: -80px; animation-duration: 40s; animation-delay: -12s; }
+  @keyframes cloudMove {
+    from { transform: translateX(0); }
+    to   { transform: translateX(110vw); }
+  }
+
+  /* 风吹草动的前景草层 */
+  #view-b .grass-layer {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 24%;
+    background:
+      repeating-linear-gradient(100deg,
+        transparent 0 12px,
+        rgba(46,110,40,.55) 12px 14px,
+        transparent 14px 26px,
+        rgba(60,130,48,.45) 26px 28px);
+    transform-origin: bottom center;
+    animation: grassWave 3.6s ease-in-out infinite;
+  }
+  @keyframes grassWave {
+    0%, 100% { transform: skewX(-2deg); }
+    50%      { transform: skewX(2deg); }
+  }
+
+  /* 男生：左下角 */
+  #view-b .b-boy {
+    position: absolute; left: 6%; bottom: 14%;
+    height: 52vh; z-index: 5;
+    filter: drop-shadow(0 6px 8px rgba(0,0,0,.25));
+    animation: breathe 3s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-4px); }
+  }
+
+  /* 玫瑰：手里献上 */
+  #view-b .b-rose {
+    position: absolute; left: 34%; bottom: 30%;
+    height: 30vh; z-index: 6;
+    transform: translate(0, 0) rotate(-8deg);
+    transition: transform .9s cubic-bezier(.34,1.56,.64,1);
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,.25));
+  }
+  #view-b.extended .b-rose {
+    transform: translate(48px, -16px) rotate(6deg);
+  }
+
+  /* 文字：玫瑰献上后 2 秒内缓慢出现 */
+  #view-b .love-msg {
+    position: absolute; right: 14%; top: 28%;
+    z-index: 7; text-align: center;
+    opacity: 0; transform: translateY(12px);
+    transition: opacity 2s ease, transform 2s ease;
+    pointer-events: none;
+  }
+  #view-b.show-msg .love-msg { opacity: 1; transform: translateY(0); }
+  #view-b .love-msg .txt1 {
+    font-size: clamp(26px, 8vw, 38px); font-weight: 900; letter-spacing: 6px; color: #fff;
+    text-shadow: 0 0 14px #e8435f, 0 2px 10px rgba(0,0,0,.35);
+  }
+
+  #view-b .b-hint {
+    position: absolute; left: 0; right: 0; bottom: 4%; z-index: 7;
+    text-align: center; color: #fff; font-family: "Noto Sans SC", sans-serif;
+    font-size: 14px; letter-spacing: 3px; opacity: 0; transition: opacity .5s;
+    text-shadow: 0 2px 6px rgba(0,0,0,.4);
+  }
+  #view-b.ready .b-hint { opacity: .9; }
+
+  /* ============================================================
+     VIEW C：重绘卡通木屋 · 壁炉火焰摆动 · 像素情侣接吻
+     ============================================================ */
+  #view-c {
+    background: #1a1010;
+    opacity: 0;
+    transition: opacity 1.4s ease-in;
+  }
+  #view-c.on { opacity: 1; }
+  #view-c .cabin {
+    position: absolute; inset: 0; overflow: hidden;
+    background:
+      repeating-linear-gradient(0deg,
+        rgba(0,0,0,.16) 0 2px, transparent 2px 46px),
+      linear-gradient(180deg, #4a2f1d 0%, #6b452a 45%, #5a3a24 100%);
+  }
+  /* 横梁 */
+  #view-c .beam { position: absolute; background: #33200f; box-shadow: inset 0 0 10px rgba(0,0,0,.6); }
+  #view-c .beam.b1 { top: 0; left: 0; right: 0; height: 20px; }
+  #view-c .beam.b2 { top: 26%; left: 0; right: 0; height: 10px; }
+
+  /* 书架 */
+  #view-c .bookshelf {
+    position: absolute; left: 4%; top: 20%;
+    width: 88px; height: 52%;
+    background: linear-gradient(180deg, #5a3a22, #3a2418);
+    border: 2px solid #241509;
+    border-radius: 4px;
+    display: flex; flex-direction: column; justify-content: space-around;
+    padding: 8px 6px;
+  }
+  #view-c .bookshelf .row {
+    height: 14px;
+    background: repeating-linear-gradient(90deg,
+      #c24a4a 0 10px, #e8b44a 10px 20px, #5aa66a 20px 30px, #4a7fc2 30px 40px, #241509 40px 42px);
+  }
+
+  /* 暖窗 */
+  #view-c .window {
+    position: absolute; right: 6%; top: 22%;
+    width: 72px; height: 92px;
+    background: linear-gradient(180deg, #ffd98a, #ff9a5a);
+    border: 6px solid #241509; border-radius: 4px;
+    box-shadow: 0 0 40px rgba(255,180,80,.35);
+  }
+  #view-c .window::before { content: ""; position: absolute; top: 50%; left: 0; right: 0; height: 4px; background: #241509; }
+  #view-c .window::after  { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; background: #241509; }
+
+  /* 壁炉 */
+  #view-c .fireplace {
+    position: absolute; left: 50%; bottom: 12%;
+    transform: translateX(-50%);
+    width: 170px; height: 130px;
+    background: linear-gradient(180deg, #4a3020, #241509);
+    border: 4px solid #160c05; border-radius: 10px;
+    overflow: hidden;
+  }
+  #view-c .fire {
+    position: absolute; left: 50%; bottom: 10px;
+    transform: translateX(-50%);
+    width: 100px; height: 84px;
+    background: radial-gradient(ellipse at 50% 92%, #fff2a8 0%, #ffb347 28%, #ff5733 58%, transparent 78%);
+    border-radius: 50%;
+    filter: blur(.6px);
+    animation: fireFlicker .45s ease-in-out infinite alternate;
+  }
+  #view-c .fire::before, #view-c .fire::after {
+    content: ""; position: absolute; background: inherit; border-radius: 50%;
+    animation: fireFlicker .35s ease-in-out infinite alternate;
+  }
+  #view-c .fire::before { left: -18px; bottom: 10px; width: 46px; height: 46px; }
+  #view-c .fire::after  { right: -16px; bottom: 14px; width: 40px; height: 40px; }
+  @keyframes fireFlicker {
+    from { transform: translateX(-50%) scale(1); }
+    to   { transform: translateX(-50%) scale(1.12, 1.18); }
+  }
+
+  /* 玫瑰地面 */
+  #view-c .rose-floor {
+    position: absolute; left: 50%; bottom: 8%;
+    transform: translateX(-50%);
+    width: 88%; height: 84px; z-index: 3;
+    background:
+      radial-gradient(circle at 18% 60%, #ff5b77 0 8px, transparent 9px),
+      radial-gradient(circle at 38% 40%, #ffb6c7 0 6px, transparent 7px),
+      radial-gradient(circle at 62% 70%, #ff3ea5 0 10px, transparent 11px),
+      radial-gradient(circle at 82% 45%, #ff87b4 0 7px, transparent 8px),
+      radial-gradient(circle at 50% 82%, #c72a42 0 9px, transparent 10px);
+  }
+
+  /* 情侣 */
+  #view-c .couple {
+    position: absolute; left: 50%; bottom: 16%;
+    transform: translateX(-50%);
+    display: flex; align-items: flex-end; gap: 10px; z-index: 5;
+  }
+  #view-c .couple .char { display: block; filter: drop-shadow(0 6px 8px rgba(0,0,0,.35)); }
+  #view-c .c-boy { height: 44vh; }
+  #view-c .c-girl { height: 36vh; }
+  #view-c .c-boy { transition: transform .8s ease; }
+  #view-c.kiss .c-boy { transform: translateX(14px); }
+
+  /* 结果弹层 */
+  #view-c .c-result {
+    position: absolute; inset: 0; z-index: 8;
+    display: none; align-items: center; justify-content: center;
+    background: rgba(0,0,0,.35);
+  }
+  #view-c.show-result .c-result { display: flex; }
+  #view-c .c-result .card {
+    background: linear-gradient(135deg, #ff7eb0, #ff5e9c);
+    padding: 26px 34px; border-radius: 24px; text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    animation: pop .5s cubic-bezier(.34,1.56,.64,1);
+  }
+  #view-c .c-result .big {
+    font-size: clamp(22px, 6.5vw, 30px); font-weight: 900; letter-spacing: 4px; color: #fff;
+  }
+  @keyframes pop { from { transform: scale(.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  /* ============================================================
+     VIEW D：大便炸开 + 两个选项
+     ============================================================ */
+  #view-d { background: linear-gradient(180deg, #3a2a3a 0%, #5a3a4a 100%); }
+  .poo-wrap {
+    position: absolute; left: 50%; top: 40%;
+    transform: translate(-50%, -50%);
+    z-index: 4; text-align: center; cursor: pointer;
+  }
+  .poo-wrap .poo { font-size: 90px; display: inline-block; }
+  #view-d.boom .poo { animation: boom .5s ease forwards; }
+  @keyframes boom {
+    0% { transform: scale(1) rotate(0); opacity: 1; }
+    60% { transform: scale(1.5) rotate(15deg); opacity: .8; }
+    100% { transform: scale(0) rotate(-20deg); opacity: 0; }
+  }
+  .d-tip {
+    position: absolute; left: 50%; top: 22%;
+    transform: translateX(-50%);
+    z-index: 5; color: #ffd1e3; font-size: clamp(16px, 5vw, 22px);
+    letter-spacing: 2px; text-align: center; display: none;
+  }
+  .d-tip.show { display: block; animation: pop .5s ease; }
+  .d-options { position: absolute; inset: 0; z-index: 5; display: none; }
+  #view-d.show-options .d-options { display: block; }
+  #btn-consider { position: absolute; left: 50%; top: 38%; transform: translateX(-50%); }
+  #btn-no {
+    position: absolute; left: 50%; top: 52%; transform: translateX(-50%);
+    background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.45); box-shadow: none;
+  }
 </style>
 </head>
 <body>
-<!-- 第二屏 -->
-<div id="page2" class="page active">
-  <img class="boy" src="boy.jpg" alt="男生">
-  <img class="rose" id="rose" src="rose.jpg" alt="玫瑰">
-  <div class="msg-text" id="msg2">爱你宝宝</div>
-</div>
 
-<!-- 第三屏 -->
-<div id="page3" class="page">
-  <div class="house">
-    <div class="fire"></div>
-    <div class="couple">
-      <img src="boy.jpg" alt="男生">
-      <img src="girl.jpg" alt="女生">
-    </div>
-    <div class="msg-end" id="msg3">宝宝你最好了</div>
+<!-- ================= VIEW A：选择页 ================= -->
+<section id="view-a" class="view active">
+  <div class="glow"></div>
+
+  <div class="greet">
+    <span class="tag">冬 至</span>
+    <h1>冬至安康</h1>
+    <p class="sub">天时人事日相催，冬至阳生春又来</p>
   </div>
-</div>
+
+  <canvas id="heart"></canvas>
+  <div class="txt">
+    <div class="en">I LOVE YOU</div>
+    <div class="cn">张文利</div>
+  </div>
+
+  <div class="choices">
+    <button class="btn" id="btn-baby">做我的宝宝</button>
+    <button class="btn ghost" id="btn-poo">💩</button>
+  </div>
+
+  <div class="stage">
+    <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="200" cy="288" rx="210" ry="18" fill="rgba(255,255,255,.18)"/>
+      <rect x="40" y="238" width="320" height="16" rx="6" fill="#8a5a3b"/>
+      <rect x="58" y="254" width="12" height="34" fill="#6f4529"/>
+      <rect x="330" y="254" width="12" height="34" fill="#6f4529"/>
+      <g>
+        <ellipse cx="200" cy="232" rx="46" ry="12" fill="#f4f0ea" stroke="#d8cfc2" stroke-width="1.5"/>
+        <g transform="translate(183,224)">
+          <path d="M0 8 Q10 -6 22 8 Q11 13 0 8 Z" fill="#fbe6c8" stroke="#e8c99b" stroke-width="1"/>
+          <path d="M6 4 Q7 7 6 9 M12 3 Q13 7 12 10 M18 4 Q18 7 17 9" stroke="#e8c99b" stroke-width=".8" fill="none"/>
+        </g>
+        <g transform="translate(203,220)">
+          <path d="M0 8 Q10 -6 22 8 Q11 13 0 8 Z" fill="#fbe6c8" stroke="#e8c99b" stroke-width="1"/>
+          <path d="M6 4 Q7 7 6 9 M12 3 Q13 7 12 10 M18 4 Q18 7 17 9" stroke="#e8c99b" stroke-width=".8" fill="none"/>
+        </g>
+        <g transform="translate(193,228)">
+          <path d="M0 8 Q10 -6 22 8 Q11 13 0 8 Z" fill="#fbe6c8" stroke="#e8c99b" stroke-width="1"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="steam m1"></div>
+  <div class="steam m2"></div>
+  <div class="steam m3"></div>
+
+  <div class="snow-layer" id="snow"></div>
+
+  <div class="footer">
+    <span class="big">一碗热饺暖心田</span>
+    愿你三冬暖，愿你春不寒；冬至快乐，阖家团圆！
+  </div>
+</section>
+
+<!-- ================= VIEW B：草原献玫瑰 ================= -->
+<section id="view-b" class="view">
+  <div class="meadow-bg"></div>
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="grass-layer"></div>
+
+  <img class="b-boy" src="assets/boy.png" alt="男生">
+  <img class="b-rose" src="assets/rose.png" alt="玫瑰">
+
+  <div class="love-msg">
+    <div class="txt1">爱你宝宝</div>
+  </div>
+  <div class="b-hint">点击屏幕继续</div>
+</section>
+
+<!-- ================= VIEW C：木屋接吻 ================= -->
+<section id="view-c" class="view">
+  <div class="cabin">
+    <div class="beam b1"></div>
+    <div class="beam b2"></div>
+    <div class="bookshelf">
+      <div class="row"></div>
+      <div class="row"></div>
+      <div class="row"></div>
+      <div class="row"></div>
+    </div>
+    <div class="window"></div>
+    <div class="fireplace">
+      <div class="fire"></div>
+    </div>
+    <div class="rose-floor"></div>
+
+    <div class="couple">
+      <img class="char c-boy" src="assets/boy.png" alt="男生">
+      <img class="char c-girl" src="assets/girl.png" alt="女生">
+    </div>
+  </div>
+
+  <div class="c-result">
+    <div class="card">
+      <div class="big">宝宝你最好了</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VIEW D：大便炸开 ================= -->
+<section id="view-d" class="view">
+  <div class="d-tip" id="d-tip">再按你真的会失去我哦</div>
+
+  <div class="poo-wrap" id="poo-wrap">
+    <span class="poo">💩</span>
+  </div>
+
+  <div class="d-options">
+    <button class="btn" id="btn-consider">你真不考虑一下嘛</button>
+    <button class="btn" id="btn-no">不考虑</button>
+  </div>
+</section>
 
 <script>
-const page2 = document.getElementById('page2');
-const page3 = document.getElementById('page3');
-const rose = document.getElementById('rose');
-const msg2 = document.getElementById('msg2');
-const msg3 = document.getElementById('msg3');
+  /* ============ 视图切换 ============ */
+  const views = ['view-a', 'view-b', 'view-c', 'view-d'];
+  function showView(id) {
+    views.forEach(v => document.getElementById(v).classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if (id === 'view-b') startB();
+    if (id === 'view-c') startC();
+    if (id === 'view-d') resetD();
+  }
 
-setTimeout(()=>{rose.classList.add('show')}, 800);
-setTimeout(()=>{msg2.classList.add('show')}, 1600);
+  /* ============ VIEW A：按钮 ============ */
+  document.getElementById('btn-baby').addEventListener('click', () => showView('view-b'));
+  document.getElementById('btn-poo').addEventListener('click', () => showView('view-d'));
 
-page2.onclick = ()=>{
-  page2.classList.remove('active');
-  page3.classList.add('active');
-  setTimeout(()=>msg3.classList.add('show'), 1000);
-}
+  /* ============ VIEW B：献玫瑰 → 文字 2 秒内缓慢出现 → 点击跳转 ============ */
+  let bDone = false;
+  function startB() {
+    const vb = document.getElementById('view-b');
+    vb.classList.remove('extended', 'show-msg', 'ready');
+    bDone = false;
+    // 0.5s 后玫瑰向前献上
+    setTimeout(() => vb.classList.add('extended'), 500);
+    // 玫瑰伸出后，文字用 2 秒缓慢淡入
+    setTimeout(() => vb.classList.add('show-msg'), 1400);
+    // 动画结束后允许点击跳转
+    setTimeout(() => { bDone = true; vb.classList.add('ready'); }, 3600);
+  }
+  document.getElementById('view-b').addEventListener('click', () => {
+    if (!bDone) return;
+    const vc = document.getElementById('view-c');
+    showView('view-c');
+    // 从暗到亮出现
+    vc.classList.remove('on');
+    void vc.offsetWidth;
+    vc.classList.add('on');
+  });
+
+  /* ============ VIEW C：木屋接吻 3 秒后弹结果 ============ */
+  let cTimer = null;
+  function startC() {
+    const vc = document.getElementById('view-c');
+    vc.classList.remove('kiss', 'show-result');
+    clearTimeout(cTimer);
+    setTimeout(() => vc.classList.add('kiss'), 400);
+    cTimer = setTimeout(() => vc.classList.add('show-result'), 3000);
+  }
+
+  /* ============ VIEW D：大便炸开 + 逃跑按钮 ============ */
+  let noCount = 0;
+  const btnNo = document.getElementById('btn-no');
+
+  function resetD() {
+    const vd = document.getElementById('view-d');
+    noCount = 0;
+    vd.classList.remove('boom', 'show-options');
+    document.getElementById('d-tip').classList.remove('show');
+    btnNo.style.left = '50%';
+    btnNo.style.top = '52%';
+    btnNo.style.transform = 'translateX(-50%)';
+  }
+
+  document.getElementById('poo-wrap').addEventListener('click', () => {
+    const vd = document.getElementById('view-d');
+    vd.classList.add('boom');
+    setTimeout(() => vd.classList.add('show-options'), 450);
+  });
+
+  document.getElementById('btn-consider').addEventListener('click', () => showView('view-a'));
+
+  btnNo.addEventListener('click', (e) => {
+    e.stopPropagation();
+    noCount++;
+    runNo();
+    if (noCount === 2) {
+      document.getElementById('d-tip').classList.add('show');
+    }
+  });
+
+  function runNo() {
+    const box = document.getElementById('view-d');
+    const bw = btnNo.offsetWidth, bh = btnNo.offsetHeight;
+    const maxX = Math.max(10, box.clientWidth - bw - 10);
+    const maxY = Math.max(10, box.clientHeight - bh - 10);
+    btnNo.style.transform = 'none';
+    btnNo.style.left = (10 + Math.random() * maxX) + 'px';
+    btnNo.style.top = (10 + Math.random() * maxY) + 'px';
+  }
+
+  /* ============ VIEW A：粒子爱心 ============ */
+  (function () {
+    const canvas = document.getElementById('heart');
+    const ctx = canvas.getContext('2d');
+    let W, H, particles = [];
+    const COLORS = ['#ff7eb0', '#ffa6c9', '#ffc2d9', '#ff5e9c', '#ffffff'];
+
+    function heartPoint(t) {
+      const x = 16 * Math.pow(Math.sin(t), 3) / 17;
+      const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 17;
+      return { x, y };
+    }
+    function insideHeart(x, y) {
+      const a = x * x + y * y - 1;
+      return a * a * a - x * x * y * y * y < 0;
+    }
+    function initParticles() {
+      particles = [];
+      const outline = Math.floor(W < 500 ? 260 : 380);
+      const inner = Math.floor(W < 500 ? 180 : 280);
+      for (let i = 0; i < outline; i++) {
+        const p = heartPoint((i / outline) * Math.PI * 2);
+        particles.push({
+          bx: p.x, by: p.y, size: 1.4 + Math.random() * 1.6,
+          color: COLORS[Math.floor(Math.random() * COLORS.length)],
+          phase: Math.random() * Math.PI * 2, speed: 1 + Math.random() * 2, outline: true
+        });
+      }
+      let guard = 0;
+      while (particles.length < outline + inner && guard < inner * 30) {
+        guard++;
+        const x = (Math.random() * 2 - 1) * 1.2, y = (Math.random() * 2 - 1) * 1.2;
+        if (insideHeart(x, y)) {
+          particles.push({
+            bx: x, by: y, size: 0.8 + Math.random() * 1.2,
+            color: COLORS[Math.floor(Math.random() * 4)],
+            phase: Math.random() * Math.PI * 2, speed: 1 + Math.random() * 2, outline: false
+          });
+        }
+      }
+    }
+    function heartbeat(cycle) {
+      const p1 = Math.exp(-Math.pow((cycle - 0.15) * 12, 2));
+      const p2 = 0.6 * Math.exp(-Math.pow((cycle - 0.38) * 14, 2));
+      return (p1 + p2) * 0.09;
+    }
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+      initParticles();
+    }
+    const start = performance.now();
+    function draw(now) {
+      const time = (now - start) / 1000;
+      ctx.clearRect(0, 0, W, H);
+      const pulse = 1 + heartbeat((time % 1.4) / 1.4);
+      const cx = W / 2, cy = H * 0.38, base = Math.min(W, H) / 2.9;
+      for (const p of particles) {
+        const jx = (Math.random() - 0.5) * 2.4, jy = (Math.random() - 0.5) * 2.4;
+        const px = cx + p.bx * base * pulse + jx;
+        const py = cy + p.by * base * pulse + jy;
+        const tw = 0.55 + 0.45 * Math.sin(p.phase + time * p.speed);
+        ctx.globalAlpha = (p.outline ? 0.9 : 0.6) * tw;
+        ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(px, py, p.size, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(draw);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+    requestAnimationFrame(draw);
+  })();
+
+  /* ============ VIEW A：雪花 ============ */
+  (function () {
+    const layer = document.getElementById('snow');
+    const count = 55;
+    for (let i = 0; i < count; i++) {
+      const f = document.createElement('div');
+      f.className = 'flake';
+      const size = 3 + Math.random() * 6;
+      f.style.width = size + 'px'; f.style.height = size + 'px';
+      f.style.left = Math.random() * 100 + '%';
+      f.style.opacity = (0.4 + Math.random() * 0.55).toFixed(2);
+      const dur = 6 + Math.random() * 7;
+      f.style.animationDuration = dur + 's';
+      f.style.animationDelay = (-Math.random() * dur) + 's';
+      f.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px');
+      layer.appendChild(f);
+    }
+  })();
 </script>
 </body>
 </html>
